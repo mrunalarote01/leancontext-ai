@@ -1,0 +1,24 @@
+
+[
+  {
+    "company": "Acme Software",
+    "industry": "B2B SaaS",
+    "employees": 120,
+    "description": "Provides workflow automation software for businesses",
+    "target_customer": "Mid-market companies"
+  },
+  {
+    "company": "Bright Analytics",
+    "industry": "Data Analytics",
+    "employees": 45,
+    "description": "Helps companies analyse business performance",
+    "target_customer": "Growing startups"
+  },
+  {
+    "company": "Nova Retail",
+    "industry": "E-commerce",
+    "employees": 300,
+    "description": "Online retail company selling consumer products",
+    "target_customer": "Retail consumers"
+  }
+]
