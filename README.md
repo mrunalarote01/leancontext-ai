@@ -1,76 +1,118 @@
 LeanContext AI
 
-Building more efficient AI agents through context optimisation and measurable benchmarking.
+A lightweight context optimization and lead qualification benchmark project.**
 
-LeanContext AI is an experimental open-source project exploring ways to reduce unnecessary context consumption and LLM calls in AI-powered workflows without compromising output quality.
+LeanContext AI explores how selecting only relevant lead information can reduce input tokens while preserving the results of a rule-based lead qualification system.
 
 The Problem
 
-AI agents often process more information than they need. Repeated context, unnecessary instructions and inefficient workflows can increase token consumption and operating costs.
+AI-powered lead generation workflows often process more information than they actually need. Sending unnecessary context can increase token usage and make workflows less efficient.
 
-Our Approach
+LeanContext AI tests a simple approach: keep only the fields required for a task and measure the difference.
 
-This project explores practical methods to make AI agent workflows more efficient.
+How It Works
 
-The initial use case focuses on AI-powered lead research and qualification.
+1. Load sample lead records.
+2. Process each lead using the baseline approach.
+3. Select only the required fields using the context optimizer.
+4. Measure token usage with `tiktoken`.
+5. Compare lead qualification results.
+6. Run automated tests to check the core functions.
 
-Core objectives
+Project Architecture
 
-- Compare baseline and context-optimised workflows.
-- Reduce redundant context.
-- Explore structured information retrieval.
-- Minimise unnecessary LLM calls.
-- Measure token consumption and estimated execution costs.
-- Evaluate output quality.
+```text
+leancontext-ai/
+├── data/
+│   └── sample_leads.json
+├── docs/
+│   ├── architecture.md
+│   ├── methodology.md
+│   └── benchmark-results.md
+├── src/
+│   ├── baseline_agent.py
+│   ├── context_optimizer.py
+│   ├── lead_qualifier.py
+│   ├── benchmark.py
+│   └── quality_evaluator.py
+├── tests/
+│   └── test_benchmark.py
+└── requirements.txt
+```
 
-Initial Architecture
+Initial Benchmark Results
 
-1. Sample data ingestion
-2. Context selection
-3. Lead research
-4. ICP qualification
-5. Context optimisation
-6. Benchmarking and evaluation
+Tested on three synthetic lead records using the `cl100k_base` tokenizer.
 
-Evaluation Metrics
+| Lead | Baseline tokens | Optimized tokens | Reduction |
+|---|---:|---:|---:|
+| Acme Software | 44 | 27 | 38.64% |
+| Bright Analytics | 39 | 22 | 43.59% |
+| Nova Retail | 39 | 22 | 43.59% |
+| **Average** | | | **41.94%** |
 
-| Metric | Purpose |
-|---|---|
-| Input tokens | Measure context consumption |
-| Token reduction | Compare efficiency |
-| LLM calls | Track execution overhead |
-| Output quality | Evaluate results |
-| Processing time | Measure performance |
-| Estimated cost | Compare operating costs |
+Qualification consistency:** 100% (3 out of 3 leads matched).
 
-Technology
+These are initial results from a small synthetic dataset, not production performance measurements.
+
+Tech Stack
 
 - Python
-- AI Agents and LLMs
-- Context Engineering
-- n8n (planned integration)
-- GitHub
+- tiktoken
+- pytest
+- JSON
 
-Development Status
+Getting Started
 
-Early development. The initial implementation and benchmarking methodology are being developed.
+Clone the repository:
 
-Performance claims and benchmark results will be published only after testing.
+```bash
+git clone https://github.com/mrunalarote01/leancontext-ai.git
+cd leancontext-ai
+```
 
-Roadmap
+Install dependencies:
 
-- [ ] Build baseline lead research workflow
-- [ ] Implement context optimisation
-- [ ] Develop benchmarking system
-- [ ] Add automated tests
-- [ ] Publish reproducible results
-- [ ] Explore n8n integration
-- [ ] Improve documentation
+```bash
+pip install -r requirements.txt
+```
 
-Contributions
+Run the benchmark:
 
-Suggestions, issues and contributions are welcome as the project develops.
+```bash
+python src/benchmark.py
+```
 
-Licence
+Run the quality evaluation:
 
-MIT License.
+```bash
+python src/quality_evaluator.py
+```
+
+Run tests:
+
+```bash
+python -m pytest -v
+```
+
+Current Limitations
+
+- Uses three synthetic lead records.
+- Lead qualification is rule-based, not LLM-powered.
+- Token measurements cover serialized lead data, not complete LLM requests.
+- Results do not establish real-world API cost savings.
+- No live CRM or n8n integration yet.
+
+Future Improvements
+
+- Expand the lead dataset.
+- Add LLM-based lead qualification.
+- Compare context optimization across different models.
+- Integrate with n8n workflows.
+- Evaluate token usage and output quality on larger datasets.
+
+Author
+
+Built by [Mrunal Arote](https://github.com/mrunalarote01).
+
+[GitHub Repository](https://github.com/mrunalarote01/leancontext-ai)
