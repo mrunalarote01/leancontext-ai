@@ -14,7 +14,7 @@ DATA_FILE = PROJECT_ROOT / "data" / "sample_leads.json"
 encoder = tiktoken.get_encoding("cl100k_base")
 
 
-def count_tokens(data):
+def estimate_token_count(data):
     serialized_data = json.dumps(data, ensure_ascii=False)
     return len(encoder.encode(serialized_data))
 
