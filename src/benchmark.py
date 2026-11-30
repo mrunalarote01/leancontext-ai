@@ -1,75 +1,57 @@
 
 import json
 from pathlib import Path
+import tiktoken
 
 from baseline_agent import process_lead
 from context_optimizer import optimize_context
 
 
-def estimate_token_count(data):
-    """
-    Rough token estimate for initial experiments.
-    This is not an exact model tokenizer.
-    """
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATA_FILE = PROJECT_ROOT / "data" / "sample_leads.json"
 
-    text = json.dumps(data, ensure_ascii=False)
-
-    # A rough approximation, not a measured token count.
-    return max(1, (len(text) + 3) // 4)
+# Use a real tokenizer encoding
+encoder = tiktoken.get_encoding("cl100k_base")
 
 
-def run_benchmark(lead):
-    """
-    Compare full-context and selected-context approaches.
-    """
+def count_tokens(data):
+    serialized_data = json.dumps(data, ensure_ascii=False)
+    return len(encoder.encode(serialized_data))
 
-    required_fields = [
-        "company",
-        "industry",
-        "employees"
-    ]
 
-    # Baseline approach
-    baseline_result = process_lead(lead)
-    baseline_tokens = estimate_token_count(baseline_result)
+def run_benchmark():
+    with open(DATA_FILE, "r", encoding="utf-8") as file:
+        leads = json.load(file)
 
-    # Optimised approach
-    optimized_result = optimize_context(
-        lead,
-        required_fields
-    )
+    print("\nLEANCONTEXT AI - TOKEN BENCHMARK")
+    print("=" * 50)
 
-    optimized_tokens = estimate_token_count(optimized_result)
+    for lead in leads:
+        baseline = process_lead(lead)
 
-    # Calculate estimated reduction
-    reduction = (
-        (baseline_tokens - optimized_tokens)
-        / baseline_tokens
-    ) * 100
+        required_fields = [
+            "company",
+            "industry",
+            "target_customer"
+        ]
 
-    return {
-        "company": lead["company"],
-        "baseline_estimated_tokens": baseline_tokens,
-        "optimized_estimated_tokens": optimized_tokens,
-        "estimated_reduction_percent": round(reduction, 2)
-    }
+        optimized = optimize_context(lead, required_fields)
+
+        baseline_tokens = count_tokens(baseline)
+        optimized_tokens = count_tokens(optimized)
+
+        reduction = (
+            (baseline_tokens - optimized_tokens)
+            / baseline_tokens
+        ) * 100
+
+        print({
+            "company": lead["company"],
+            "baseline_tokens": baseline_tokens,
+            "optimized_tokens": optimized_tokens,
+            "token_reduction_percent": round(reduction, 2)
+        })
 
 
 if __name__ == "__main__":
-
-    project_root = Path(__file__).resolve().parent.parent
-    data_path = project_root / "data" / "sample_leads.json"
-
-    with open(data_path, "r", encoding="utf-8") as file:
-        leads = json.load(file)
-
-    results = []
-
-    for lead in leads:
-        results.append(run_benchmark(lead))
-
-    print("\nLEANCONTEXT AI BENCHMARK")
-    print("=" * 40)
-
-    for result in results:
-        print(result)
+    run_benchmark()
