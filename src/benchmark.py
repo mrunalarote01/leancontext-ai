@@ -37,8 +37,8 @@ def run_benchmark():
 
         optimized = optimize_context(lead, required_fields)
 
-        baseline_tokens = count_tokens(baseline)
-        optimized_tokens = count_tokens(optimized)
+        baseline_tokens = estimate_token_count(baseline)
+        optimized_tokens = estimate_token_count(optimized)
 
         reduction = (
             (baseline_tokens - optimized_tokens)
